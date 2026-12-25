@@ -11,6 +11,18 @@
 
 OSSIND is a free and open-source platform designed to help developers discover open-source projects, find beginner-friendly issues, track contributions, build portfolios, and grow within the open-source ecosystem.
 
+## Limit search results
+
+Use `--limit N` with `search`, `issues`, or `trending` to show at most N results.
+The default is 10. Choose a whole number from 1 to 100, the size of one
+[GitHub search page](https://docs.github.com/en/rest/search/search).
+
+```sh
+ossfind issues --language python --limit 20
+ossfind search cli --language rust --limit 5
+ossfind trending --limit 3
+```
+
 ##  Vision
 
 To make open-source contribution easier, more accessible, and rewarding for everyone.

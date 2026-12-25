@@ -78,7 +78,7 @@ def get_user(username):
     return None
 
 
-def search_repositories(keyword, language=None):
+def search_repositories(keyword, language=None, limit=10):
     url = f"{GITHUB_API}/search/repositories"
 
     query = keyword
@@ -89,7 +89,7 @@ def search_repositories(keyword, language=None):
         "q": query,
         "sort": "stars",
         "order": "desc",
-        "per_page": 10
+        "per_page": limit
     }
 
     response = _request(url, params=params)
@@ -100,7 +100,7 @@ def search_repositories(keyword, language=None):
     return []
 
 
-def search_good_first_issues(language=None, repository=None):
+def search_good_first_issues(language=None, repository=None, limit=10):
     url = f"{GITHUB_API}/search/issues"
 
     query = 'is:issue is:open label:"good first issue"'
@@ -111,7 +111,7 @@ def search_good_first_issues(language=None, repository=None):
 
     params = {
         "q": query,
-        "per_page": 10
+        "per_page": limit
     }
 
     response = _request(url, params=params)
@@ -146,14 +146,14 @@ def get_authenticated_user(token):
     return None
 
 
-def get_trending_repositories():
+def get_trending_repositories(limit=10):
     url = f"{GITHUB_API}/search/repositories"
 
     params = {
         "q": "stars:>10000",
         "sort": "stars",
         "order": "desc",
-        "per_page": 10
+        "per_page": limit
     }
 
     response = _request(url, params=params)
